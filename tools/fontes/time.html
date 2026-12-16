@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<title>Monte sua grade · Cine Joga 5 × ARDOS</title>
+<meta name="description" content="Monte a grade do jogo de camisa do seu time no Cine Joga 5 · Torneio 2027: tamanho, nome, número e posição de cada atleta.">
+{{CABECA}}
+<script src="../assets/js/grade_ardos/grade_ardos.js" defer></script>
+<script src="../assets/js/dados/medidas.js" defer></script>
+<script src="../assets/js/grade_ardos/tabela_medidas.js" defer></script>
+<script src="../assets/js/grade_ardos/lista_atletas.js" defer></script>
+<script src="../assets/js/grade_ardos/galeria.js" defer></script>
+<script src="../assets/js/grade_ardos/grade_pedido.js" defer></script>
+<script src="../assets/js/paginas/time.js" defer></script>
+</head>
+<body data-raiz="../">
+{{TOPO}}
+<main id="conteudo">
+  <!-- Section superior: nome do time à esquerda e o escudo (o mesmo do carrossel) à direita -->
+  <section class="time-topo" aria-labelledby="time-titulo" data-time-topo hidden>
+    <div class="casca">
+      <nav class="trilha" aria-label="Você está em">
+        <ol>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../index.html#times">Times</a></li>
+          <li aria-current="page" data-trilha-atual>Time</li>
+        </ol>
+      </nav>
+      <div class="time-topo__cartao">
+        <div class="time-topo__texto">
+          <span class="time-topo__rotulo">Cine Joga 5 · Torneio 2027</span>
+          <h1 id="time-titulo"><span>Monte sua grade do time</span><span data-time-nome>Time</span></h1>
+          <p>Jogo de camisa oficial do time no torneio, produzido pela ARDOS. Toque nos tamanhos para pôr camisas na grade e complete nome, número e posição de cada atleta.</p>
+          <div class="time-topo__trocar">
+            <a class="botao botao--claro" href="#montar">Ir para a grade</a>
+            <a class="botao botao--contorno-claro" href="../index.html#times">Trocar de time</a>
+          </div>
+        </div>
+        <figure class="time-topo__escudo">
+          <img data-time-escudo src="../assets/img/joga5/joga5_logo_palco.webp" alt="" width="720" height="720">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="casca">
+  <div data-nao-encontrado hidden class="vazio">
+    <nav class="trilha" aria-label="Você está em"><ol><li><a href="../index.html">Início</a></li><li><a href="../index.html#times">Times</a></li></ol></nav>
+    <h1>Time não encontrado</h1>
+    <p>O endereço pode estar incompleto. Volte à lista e escolha o seu time de novo.</p>
+    <a class="botao botao--primario" href="../index.html#times">Ver os times</a>
+  </div>
+
+  <article data-produto hidden>
+    <div class="produto">
+      <div class="produto__galeria">
+        <div class="produto__foto" data-foto-caixa>
+          <img data-foto src="../assets/img/joga5/joga5_logo_palco.webp" alt="" width="720" height="720">
+        </div>
+        <p class="produto__aviso-foto"><span data-foto-aviso></span> <span data-zoom-dica></span></p>
+        <ul class="miniaturas" data-miniaturas aria-label="Fotos do produto"></ul>
+      </div>
+
+      <div class="produto__info">
+        <p class="produto__ref" data-ref></p>
+        <h2 class="produto__titulo" data-nome>Jogo de camisa</h2>
+        <p data-preco class="produto__preco"></p>
+        <p class="aviso" data-situacao hidden></p>
+        <p data-descricao></p>
+        <ul class="produto__composicao" data-composicao></ul>
+
+        <section class="produto__bloco" aria-labelledby="tamanhos-titulo">
+          <h2 id="tamanhos-titulo">Tamanhos</h2>
+          <table class="tabela-grade">
+            <tbody>
+              <tr><th scope="row">Infantil</th><td><div class="etiquetas" data-tam-infantil></div></td></tr>
+              <tr><th scope="row">Adulto</th><td><div class="etiquetas" data-tam-adulto></div></td></tr>
+              <tr><th scope="row">Feminino</th><td><div class="etiquetas" data-tam-feminino></div></td></tr>
+              <tr data-dica-tamanhos hidden><td colspan="2" class="tabela-grade__dica">Toque em um tamanho para colocá-lo na grade do pedido. Cada toque acrescenta uma peça; segure o tamanho para remover uma.</td></tr>
+              <tr><th scope="row">Medidas</th><td><button type="button" class="botao botao--secundario botao--pequeno" data-abrir-medidas aria-haspopup="dialog">Ver tabela de medidas</button></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+
+    <section class="produto__pedido" id="montar" aria-labelledby="pedido-titulo" data-montar>
+      <h2 id="pedido-titulo" data-titulo-grade>Monte sua grade do time</h2>
+      <p>Uma linha por atleta. Para incluir mais um atleta, toque num tamanho ou use "Adicionar atleta".</p>
+      <p class="aviso" data-aviso-personalizacao hidden>Os campos de personalização e a composição do jogo de camisa ainda serão confirmados pela ARDOS com a organização do torneio.</p>
+      <div class="pessoas" data-pessoas></div>
+      <p><button type="button" class="botao botao--tracejado" data-adicionar>＋ Adicionar atleta</button></p>
+      <div class="resumo-linha">
+        <span data-resumo aria-live="polite"></span>
+        <button type="button" class="botao botao--primario" data-colocar>Adicionar ao carrinho</button>
+      </div>
+      <div class="aviso aviso--erro" role="alert" data-erros></div>
+      <div class="aviso aviso--sucesso" role="status" data-sucesso></div>
+    </section>
+
+    <section class="produto__pedido" aria-labelledby="entrega-titulo">
+      <h2 id="entrega-titulo">Entrega e pagamento</h2>
+      <p><strong>Entrega:</strong> forma, local e data serão informados pela ARDOS e pela organização do Cine Joga 5.</p>
+      <p><strong>Pagamento:</strong> no carrinho, escolha um pagamento para o time ou um para cada atleta, e divida cada cobrança em até 3 links.</p>
+    </section>
+  </article>
+
+  <dialog class="hud" data-hud-medidas aria-labelledby="hud-titulo">
+    <div class="hud__topo">
+      <h2 id="hud-titulo">Tabela de medidas</h2>
+      <div class="hud__acoes">
+        <a class="botao botao--texto" href="tabela_de_medidas.html" target="_blank" rel="noopener">Abrir em nova janela <span aria-hidden="true">↗</span></a>
+        <button type="button" class="hud__fechar" data-fechar-medidas aria-label="Fechar tabela de medidas">×</button>
+      </div>
+    </div>
+    <div class="medidas" data-medidas></div>
+  </dialog>
+  </div>
+</main>
+{{RODAPE}}
+</body>
+</html>

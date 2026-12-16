@@ -1,0 +1,47 @@
+/* CINE JOGA 5 · TORNEIO 2027 × ARDOS — TOKENS
+ * Origem de cada valor:
+ *   [ARQUIVO]   lido de arquivo oficial (logo vetorial ARDOS)
+ *   [DERIVADO]  amostrado da arte do Joga 5 enviada em 16/12/2026 (JPEG); precisa de aprovação do cliente
+ *   [INTERFACE] valor de interface desta loja (não é cor de marca)
+ * Nenhuma cor de marca foi inventada: o Joga 5 não tem manual de cores; os HEX abaixo vêm da arte.
+ */
+:root {
+  /* Marca Cine Joga 5 — arte "Torneio 2027" */
+  --j5-vermelho-arte: #f32a0e; /* [DERIVADO] contorno do "JOGA 5" (só decoração: 4,1:1 sobre branco) */
+  --j5-vermelho: #c8140c;      /* [DERIVADO] vermelho da arte escurecido para texto e botão (5,9:1 com branco) */
+  --j5-noite: #03182d;         /* [DERIVADO] fundo do "5" e do palco */
+  --j5-creme: #fce4b6;         /* [DERIVADO] preenchimento das letras "JOGA" (14,4:1 sobre a noite) */
+  --j5-ouro: #d9a441;          /* [DERIVADO] película e rolo de filme (8,0:1 sobre a noite) */
+  --j5-ouro-texto: #8a5a12;    /* [DERIVADO] ouro escurecido para texto sobre branco (5,9:1) */
+  --j5-cinza: #3a3f47;         /* [INTERFACE] */
+  --fonte-titulo: "Arial Black", "Helvetica Neue", Arial, sans-serif;   /* [INTERFACE] fonte do Joga 5: PENDENTE */
+
+  /* Marca ARDOS — usada só no logo (arquivo ardos_logo.svg) */
+  --ardos-marinho: #0d152b;   /* [ARQUIVO] preenchimento do logo vetorial 12/11/2026; cor oficial: PENDENTE */
+
+  /* Interface */
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* [INTERFACE] */
+  --cor-fundo: #ffffff;            /* [INTERFACE] */
+  --cor-fundo-suave: #f6f1ea;      /* [INTERFACE] creme bem claro, puxado da arte */
+  --cor-texto: #16181d;            /* [INTERFACE] */
+  --cor-texto-suave: #4f5259;      /* [INTERFACE] contraste ≥ 4,5:1 sobre branco e sobre o fundo suave */
+  --cor-linha: #ddd6cc;            /* [INTERFACE] */
+  --cor-estudio: #0b1f36;          /* [INTERFACE] fundo dos escudos (noite um pouco mais clara) */
+  --cor-sucesso: #1d6b3a;          /* [INTERFACE] */
+  --cor-erro: #c8140c;             /* reutiliza o vermelho */
+  --cor-aviso-fundo: #fff6dc;      /* [INTERFACE] */
+  --cor-foco: #1a56db;             /* [INTERFACE] anel de foco, distinto das cores de marca */
+
+  /* Espaço e forma */
+  --esp-1: 0.25rem; --esp-2: 0.5rem; --esp-3: 0.75rem; --esp-4: 1rem;
+  --esp-5: 1.5rem; --esp-6: 2rem; --esp-7: 3rem; --esp-8: 4.5rem;
+  --raio: 10px; --raio-grande: 18px;
+  --sombra: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08);
+  --sombra-alta: 0 2px 4px rgba(0,0,0,.08), 0 18px 40px rgba(3,24,45,.22);
+  --largura: 1200px;
+
+  /* Movimento */
+  --tempo-rapido: 160ms; --tempo: 320ms; --tempo-lento: 600ms;
+  --curva: cubic-bezier(.2,.7,.2,1);
+  --curva-ardos: cubic-bezier(.22, .8, .2, 1);   /* [ARQUIVO] mesma curva do loja_ardos_beta (motor dos carrosséis) */
+}
