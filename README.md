@@ -59,6 +59,6 @@ python3 tests/teste_navegador.py http://127.0.0.1:8000/ capturas/   # fluxos no 
 
 ## Direitos
 A marca e os escudos do Cine Joga 5 foram fornecidos pela organização do torneio. Vários escudos fazem referência a filmes, séries, atores e clubes de terceiros: ver o risco R1 em `docs/CONTRATO_DE_SAIDA.md` antes de publicar ou produzir.
-Sem arquivo de licença: marcas, escudos e imagens deste repositório não estão licenciados para reuso.
+Licença: **nenhum direito concedido** (ver `LICENSE`). © 2026 ARDOS – Rayfeel Ind. e Com. de Confecções EIRELI. O repositório está público só para o cliente validar o site.
 
 Vestimos Identidades. Entregamos Confiança.
