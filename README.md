@@ -1,4 +1,4 @@
-# Loja Cine Joga 5 · Torneio 2027 × ARDOS · v0.2.0 (teste)
+# Loja Cine Joga 5 · Torneio 2027 × ARDOS · v0.3.0 (teste)
 
 Loja dos jogos de camisa dos times do **Cine Joga 5 · Torneio 2027** (tema cinema), produzidos e vendidos pela ARDOS.
 **Versão de teste:** nada é enviado nem cobrado. Preço, composição do jogo e forma de entrega ainda não estão definidos.
@@ -14,6 +14,9 @@ Carrossel dos times: o motor do carrossel "Mais vendidos" do `loja_ardos_beta` (
 | `pages/carrinho.html` | Revisão do jogo de camisa do time, quem responde pelo pedido e pagamento: um para o time ou um por atleta, cada um em até 3 links |
 | `pages/privacidade.html` | Dados pessoais (texto de trabalho) |
 | `pages/tabela_de_medidas.html` | Tabelas de medidas ARDOS (as mesmas da Loja Everest) |
+| `pages/times/<slug>.html` | Link de compartilhamento de cada time: mostra o cartão do time no WhatsApp e nas redes e abre a grade dele |
+
+**Cartões de compartilhamento:** todas as páginas têm Open Graph e cartão do X (`summary_large_image`) com a arte do torneio (1200 × 630). Cada time tem cartão próprio (`assets/img/compartilhar/times/<slug>.jpg`, escudo + "Monte sua grade do time"), servido pelo link `pages/times/<slug>.html`, porque as redes não leem o que vem depois do "#". O botão "Compartilhar com o time", na página do time, usa esse link.
 
 Não há página de compra coletiva: a página do time já é a grade coletiva (uma linha por atleta).
 
@@ -35,6 +38,7 @@ python3 -m http.server 8000
 | Divisas entre seções (película de filme; calçada da fama no rodapé) | `assets/css/loja.css`, bloco "Divisas entre seções"; no HTML, `<div class="divisa divisa--pelicula">` |
 | Cabeçalho, rodapé, versão | `tools/parciais/` e depois `python3 tools/montar_paginas.py` |
 | Texto das páginas | `tools/fontes/` e depois `python3 tools/montar_paginas.py` |
+| Cartões dos times (depois de mudar nome ou escudo) | `python3 tools/gerar_cartoes.py` e depois `python3 tools/montar_paginas.py` |
 
 Não edite `index.html` e `pages/*.html` direto: eles são gerados.
 

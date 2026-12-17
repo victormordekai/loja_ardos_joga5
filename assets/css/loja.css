@@ -386,6 +386,8 @@ pre.json { max-height: 320px; overflow: auto; padding: var(--esp-3); background:
 .time-topo--anima .time-topo__texto > * { animation: texto-sobe .7s var(--curva) both; }
 @keyframes escudo-entra { from { opacity: 0; transform: scale(.82) rotate(-4deg); } to { opacity: 1; transform: none; } }
 .time-topo__trocar { display: flex; flex-wrap: wrap; gap: var(--esp-3); margin-top: var(--esp-4); }
+.time-topo__aviso { min-height: 1.5em; margin: var(--esp-3) 0 0; font-weight: 600; color: var(--j5-creme) !important; overflow-wrap: anywhere; }
+.time-topo__aviso a { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .time-topo--anima .time-topo__escudo img, .time-topo--anima .time-topo__texto > * { animation: none; } }
 @media (max-width: 720px) {
   .time-topo__cartao { grid-template-columns: 1fr; gap: var(--esp-4); padding: var(--esp-6) 0; }

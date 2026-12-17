@@ -4,9 +4,9 @@
  */
 window.LOJA = window.LOJA || {};
 window.LOJA.config = Object.freeze({
-  versao: 'v0.2.0',
+  versao: 'v0.3.0',
   ambiente: 'TESTE',                 // TESTE: nada é enviado nem cobrado
-  dataVersao: '16/12/2026',
+  dataVersao: '17/12/2026',
 
   // Pagamento dividido: regra herdada da Loja Everest (decisão de Victor, 26/11/2026). Para o Joga 5: PENDENTE de confirmação
   maxLinksPorCobranca: 3,            // até 3 cartões/links por cobrança

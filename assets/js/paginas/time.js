@@ -39,6 +39,19 @@
   escudo.src = LOJA.imagemProduto(time);
   escudo.alt = time.imagem.alt;
 
+  // ---------- Compartilhar com o time ----------
+  // Usa a página curta pages/times/<slug>.html: é ela que mostra o cartão do time no WhatsApp e nas redes.
+  const linkTime = new URL(`times/${encodeURIComponent(time.slug)}.html`, location.href).href;
+  const aviso = $('[data-compartilhar-aviso]');
+  $('[data-compartilhar]').addEventListener('click', async () => {
+    const dados = { title: `Monte sua grade do time ${time.time} · Cine Joga 5`, text: `Jogo de camisa do ${time.time} no Cine Joga 5: monte a sua grade.`, url: linkTime };
+    if (navigator.share) {
+      try { await navigator.share(dados); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(linkTime); aviso.textContent = 'Link copiado. Cole no grupo do time.'; }
+    catch (e) { aviso.textContent = ''; aviso.append('Copie o link: ', el('a', { href: linkTime, text: linkTime })); }
+  });
+
   // ---------- Jogo de camisa ----------
   $('[data-produto]').hidden = false;
   $('[data-titulo-grade]').textContent = `Monte sua grade do time ${time.time}`;   // antes do grade_ardos: a dica cita este título

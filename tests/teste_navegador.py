@@ -148,6 +148,32 @@ with sync_playwright() as p:
     checar(pedido["entrega"]["situacao"] == "A DEFINIR", "entrega a definir no JSON")
     pg.context.close()
 
+    # ---------- Cartões de compartilhamento ----------
+    import re as _re
+    raiz = Path(__file__).resolve().parent.parent
+    idx = (raiz / "index.html").read_text(encoding="utf-8")
+    checar(all(f'property="og:{k}"' in idx for k in ("title", "description", "image", "url")) and 'twitter:card" content="summary_large_image"' in idx, "início: og:title/description/image/url e twitter:card")
+    checar(_re.search(r'og:image" content="https://[^"]+\.jpg"', idx) is not None, "início: og:image com endereço completo")
+    paginas = sorted((raiz / "pages/times").glob("*.html"))
+    checar(len(paginas) == 14, f"14 páginas de compartilhamento ({len(paginas)})")
+    ok = True
+    for pg_c in paginas:
+        t = pg_c.read_text(encoding="utf-8"); slug = pg_c.stem
+        img = raiz / f"assets/img/compartilhar/times/{slug}.jpg"
+        ok &= img.exists() and f"compartilhar/times/{slug}.jpg" in t and f"url=../time.html#{slug}" in t and f"pages/times/{slug}.html" in t
+    checar(ok, "cada time: cartão 1200×630 próprio, og:url próprio e redirecionamento para a sua grade")
+    from PIL import Image as _Im
+    checar(all(_Im.open(x).size == (1200, 630) and x.stat().st_size < 300_000 for x in (raiz / "assets/img/compartilhar/times").glob("*.jpg")), "cartões 1200×630 e abaixo de 300 KB (WhatsApp)")
+    pg = nova(1440)
+    pg.goto(BASE + "pages/times/miyagi-antlers.html"); pg.wait_for_timeout(800)
+    checar(pg.url.endswith("pages/time.html#miyagi-antlers") and "Miyagi Antlers" in pg.inner_text("h1"), "página de compartilhamento abre a grade do time")
+    pg.context.grant_permissions(["clipboard-read", "clipboard-write"])
+    pg.evaluate("navigator.share = undefined")
+    pg.click("[data-compartilhar]"); pg.wait_for_timeout(300)
+    copiado = pg.evaluate("navigator.clipboard.readText()")
+    checar(copiado.endswith("pages/times/miyagi-antlers.html") and "Link copiado" in pg.inner_text("[data-compartilhar-aviso]"), "'Compartilhar com o time' copia o link do cartão do time")
+    pg.context.close()
+
     # ---------- Time inexistente ----------
     pg = nova(390)
     pg.goto(BASE + "pages/time.html#nao-existe"); pg.wait_for_timeout(300)
