@@ -4,7 +4,7 @@
  */
 window.LOJA = window.LOJA || {};
 window.LOJA.config = Object.freeze({
-  versao: 'v0.1.0',
+  versao: 'v0.2.0',
   ambiente: 'TESTE',                 // TESTE: nada é enviado nem cobrado
   dataVersao: '16/12/2026',
 

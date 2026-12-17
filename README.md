@@ -1,4 +1,4 @@
-# Loja Cine Joga 5 · Torneio 2027 × ARDOS · v0.1.0 (teste)
+# Loja Cine Joga 5 · Torneio 2027 × ARDOS · v0.2.0 (teste)
 
 Loja dos jogos de camisa dos times do **Cine Joga 5 · Torneio 2027** (tema cinema), produzidos e vendidos pela ARDOS.
 **Versão de teste:** nada é enviado nem cobrado. Preço, composição do jogo e forma de entrega ainda não estão definidos.
@@ -32,6 +32,7 @@ python3 -m http.server 8000
 | Ritmo do carrossel | `carrossel` em `assets/js/config.js` (hoje 1, 3, 2, 1 times a cada 3 s, como no `loja_ardos_beta`) |
 | Tamanhos, posições, contatos, divisão do pagamento, rascunho | `assets/js/config.js` |
 | Cores e fontes | `assets/css/tokens.css` (cada valor diz a origem) |
+| Divisas entre seções (película de filme; calçada da fama no rodapé) | `assets/css/loja.css`, bloco "Divisas entre seções"; no HTML, `<div class="divisa divisa--pelicula">` |
 | Cabeçalho, rodapé, versão | `tools/parciais/` e depois `python3 tools/montar_paginas.py` |
 | Texto das páginas | `tools/fontes/` e depois `python3 tools/montar_paginas.py` |
 

@@ -63,6 +63,9 @@ Decisões tomadas para avançar (todas mudam com uma palavra):
 
 ## 6. Evidência desta versão
 
+v0.2.0 (16/12/2026): saem as ondas do hero e do rodapé herdadas da Loja Everest; entre as seções entra uma película de filme antigo (roda devagar; parada com "reduzir movimento") e o rodapé abre com uma faixa de calçada da fama. A linha vermelha e dourada no alto das seções escuras já faz o papel do tapete vermelho.
+
+
 - `tests/teste_navegador.py`: 57/57 verificações no Chromium (Playwright) a 390, 820 e 1440 px: carrossel (14 times, passa sozinho, para com o ponteiro, seta, ampliação 1,12×, para com "reduzir movimento"), clique leva à grade do time com o mesmo escudo, grade (contador, caixa alta, posição), carrinho (por time e por atleta, divisão em 3 links, JSON do pedido de teste), time inexistente, sem rolagem horizontal e sem erro de console.
 - `tests/divisao.test.js`: 8/8.
 - Checklist estático do kit (`audit_checklist_corrigido.py`): DOCTYPE, `lang`, viewport, `main`, `h1`, link de salto e `alt` em todas as imagens nas 5 páginas; `prefers-reduced-motion` nos CSS.

@@ -53,14 +53,14 @@
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; background: var(--j5-noite) url("../img/joga5/joga5_quadra.webp") center / cover no-repeat; color: #fff; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3,24,45,.92) 0%, rgba(3,24,45,.55) 55%, rgba(3,24,45,.25) 100%); pointer-events: none; }
-.hero__grade, .onda--hero { z-index: 2; }
+.hero__grade { z-index: 2; }
 .hero::before { /* faixa diagonal autoral: bordô e branco sobre o azul */
   content: ""; position: absolute; inset: -20% -10% auto auto; width: 70%; height: 160%;
   background: linear-gradient(115deg, transparent 0 38%, color-mix(in srgb, var(--j5-vermelho-arte) 70%, transparent) 38% 50%, transparent 50% 54%, color-mix(in srgb, var(--j5-ouro) 30%, transparent) 54% 57%, transparent 57%); z-index: 1;
   transform: translateX(0);
 }
 @keyframes faixa-entra { from { transform: translateX(18%); opacity: 0; } to { transform: none; opacity: 1; } }
-.hero__grade { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--esp-6); align-items: center; padding: var(--esp-8) 0 calc(var(--esp-8) + var(--onda-altura) * .6); }
+.hero__grade { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--esp-6); align-items: center; padding: var(--esp-8) 0; }
 .hero h1 { color: #fff; }
 .hero h1 span { display: block; color: var(--j5-ouro); }
 .hero__selo { display: inline-block; margin-bottom: var(--esp-4); padding: var(--esp-1) var(--esp-3); border: 1px solid rgba(255,255,255,.5); border-radius: 999px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
@@ -98,19 +98,6 @@
 .hero__legenda { margin: 0; padding: var(--esp-2) var(--esp-4); background: #fff; color: var(--cor-texto-suave); font-size: .85rem; }
 
 /* ---------- Ondas orgânicas (fim do hero e topo do rodapé) ---------- */
-:root { --onda-altura: clamp(56px, 8vw, 120px); }
-.onda { display: block; width: 100%; height: var(--onda-altura); overflow: visible; }
-.onda__fundo { stroke: none; }
-.onda__linha { fill: none; stroke: var(--j5-vermelho); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-.onda__linha--clara { stroke: rgba(255,255,255,.55); stroke-width: 1.5; }
-.onda__linha--clara-escura { stroke: rgba(3,24,45,.35); stroke-width: 1.5; }
-.onda--espera .onda__linha { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.onda--espera.onda--desenha .onda__linha { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--curva); }
-.onda--espera.onda--desenha .onda__linha--clara, .onda--espera.onda--desenha .onda__linha--clara-escura { transition-delay: .25s; }
-.onda--hero { position: absolute; left: 0; right: 0; bottom: -1px; }
-.onda--hero .onda__fundo { fill: var(--cor-fundo-suave); }
-.onda--rodape { margin-top: calc(-1 * var(--onda-altura) + 1px); position: relative; }
-.onda--rodape .onda__fundo { fill: var(--j5-noite); }
 
 /* ---------- Abertura (página inicial, uma vez por sessão) ---------- */
 .abertura { display: none; }
@@ -220,7 +207,7 @@ html.com-abertura .abertura { display: block; position: fixed; inset: 0; z-index
 .duvidas details > div { padding: 0 var(--esp-5) var(--esp-4); color: var(--cor-texto-suave); }
 
 /* ---------- Rodapé ---------- */
-.rodape { display: flow-root; background: var(--j5-noite); color: #efe3cf; padding-top: 0; margin-top: var(--onda-altura); } /* flow-root: a onda sobe para a seção de cima */
+.rodape { display: flow-root; background: var(--j5-noite); color: #efe3cf; padding-top: 0; margin-top: var(--esp-7); }
 .rodape__grade { padding-top: var(--esp-5); }
 .rodape a { color: #fff; }
 .rodape a:hover { color: #fce4b6; }
@@ -305,7 +292,7 @@ pre.json { max-height: 320px; overflow: auto; padding: var(--esp-3); background:
   .topo__marcas .topo__nome { font-size: .9rem; }
   .topo__marcas img.ardos { width: 36px; }
   .hero__grade, .chamada, .carrinho { grid-template-columns: 1fr; }
-  .hero__grade { padding: var(--esp-7) 0 calc(var(--esp-7) + var(--onda-altura) * .5); }
+  .hero__grade { padding: var(--esp-7) 0; }
   .equipe__topo { grid-template-columns: 1fr; }
   .chamada { padding: var(--esp-5); }
 }
@@ -409,4 +396,44 @@ pre.json { max-height: 320px; overflow: auto; padding: var(--esp-3); background:
 .mascote { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--esp-6); align-items: center; }
 .mascote img { width: 100%; height: auto; border-radius: var(--raio-grande); box-shadow: 0 24px 48px rgba(0,0,0,.35); }
 @media (max-width: 860px) { .mascote { grid-template-columns: 1fr; } }
-.time-topo + .casca > [data-produto] { padding-top: var(--esp-6); }
+.time-topo + .divisa + .casca > [data-produto], .time-topo + .casca > [data-produto] { padding-top: var(--esp-6); }
+
+/* ---------- Divisas entre seções (tema cinema) ----------
+ * Decorativas (aria-hidden), só CSS. A linha vermelha e dourada no alto das seções escuras já lembra o tapete
+ * vermelho; por isso as divisas são duas:
+ *   película         entre as seções, como um rolo de filme antigo (roda devagar);
+ *   calçada da fama  abrindo o rodapé, com as estrelas de latão.
+ * Cores: vermelho, ouro e noite da arte do Joga 5 [DERIVADO]; latão, coral e granito são de interface. */
+.divisa { position: relative; display: block; width: 100%; flex: none; }
+
+
+/* Película de filme antigo: base escura de acetato, furos de tração iluminados em cima e embaixo, quadros dourados no meio
+ * (período dos quadros = 4 furos, para a animação emendar sem salto) */
+.divisa--pelicula { --quadro: 88px; height: 46px; background-color: #1d140a; background-image:
+  linear-gradient(90deg, transparent 0 7px, #f1d48e 7px 15px, transparent 15px 22px),
+  linear-gradient(90deg, transparent 0 7px, #f1d48e 7px 15px, transparent 15px 22px),
+  linear-gradient(90deg, transparent 0 4px, rgba(217,164,65,.62) 4px calc(var(--quadro) - 4px), transparent calc(var(--quadro) - 4px)),
+  linear-gradient(180deg, #0f0a04 0%, #2c1f0f 50%, #0f0a04 100%);
+  background-size: 22px 6px, 22px 6px, var(--quadro) 20px, 100% 100%;
+  background-position: 0 6px, 0 calc(100% - 6px), 0 50%, 0 0;
+  background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
+  border-block: 2px solid var(--j5-ouro); }
+@keyframes pelicula-roda {
+  to { background-position: var(--quadro) 6px, var(--quadro) calc(100% - 6px), var(--quadro) 50%, 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) { .divisa--pelicula { animation: pelicula-roda 7s linear infinite; } }
+
+/* Calçada da fama: granito escuro salpicado, faixas de latão e estrelas coral com contorno de latão */
+.divisa--calcada { height: 72px; background:
+  linear-gradient(#c9a24a, #c9a24a) 0 0 / 100% 3px no-repeat,
+  linear-gradient(#c9a24a, #c9a24a) 0 100% / 100% 3px no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='72' viewBox='0 0 160 72'%3E%3Crect x='12' y='9' width='136' height='54' fill='none' stroke='%23c9a24a' stroke-opacity='.35' stroke-width='1'/%3E%3Cpath d='M80 14 l6.5 13.2 14.5 2.1 -10.5 10.2 2.5 14.5 L80 47.2 67 54 69.5 39.5 59 29.3 73.5 27.2z' fill='%23e8908f' stroke='%23d8b45c' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='80' cy='35' r='4.5' fill='none' stroke='%23d8b45c' stroke-width='1.4'/%3E%3C/svg%3E") center / 160px 72px repeat-x,
+  radial-gradient(circle at 20% 30%, rgba(255,255,255,.10) 0 1px, transparent 1.5px) 0 0 / 13px 11px,
+  radial-gradient(circle at 70% 60%, rgba(0,0,0,.35) 0 1px, transparent 1.5px) 0 0 / 9px 13px,
+  linear-gradient(180deg, #34343b, #26262c); }
+.rodape .divisa--calcada { margin-bottom: var(--esp-2); }
+
+@media (forced-colors: active) {
+  .divisa { forced-color-adjust: none; background: CanvasText; height: 3px; animation: none; box-shadow: none; }
+}
+@media print { .divisa { display: none; } }

@@ -30,6 +30,7 @@
   // ---------- Section superior: nome à esquerda, escudo à direita ----------
   const topo = $('[data-time-topo]');
   topo.hidden = false;
+  $('[data-time-topo-divisa]').hidden = false;   // película abaixo da section do time
   if (!LOJA.reduzirMovimento()) topo.classList.add('time-topo--anima');
   document.title = `Monte sua grade · ${time.time} · Cine Joga 5 × ARDOS`;
   $('[data-trilha-atual]').textContent = time.time;
